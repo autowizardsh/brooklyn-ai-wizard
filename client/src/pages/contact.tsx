@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Mail, Phone, MapPin, Calendar, Send } from "lucide-react";
+import { Mail, MapPin, Calendar, Send, Clock } from "lucide-react";
+import { SiLinkedin, SiX, SiFacebook } from "react-icons/si";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertContactSchema, type InsertContact } from "@shared/schema";
@@ -12,6 +13,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 15 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.3 },
+};
 
 export default function Contact() {
   const { toast } = useToast();
@@ -52,55 +59,57 @@ export default function Contact() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-b from-background to-accent/20">
-        <div className="container mx-auto px-4">
+      <section className="py-16 md:py-20 bg-gradient-to-b from-accent/30 to-background">
+        <div className="container mx-auto px-4 md:px-6">
           <motion.div
+            {...fadeInUp}
             className="max-w-3xl mx-auto text-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl md:text-6xl font-heading font-bold mb-6">
+            <Badge className="mb-4">
+              Get in Touch
+            </Badge>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
               Let's Talk Automation
             </h1>
-            <p className="text-xl text-muted-foreground">
-              Ready to transform your business? Get in touch and let's start your automation journey
+            <p className="text-base md:text-lg text-muted-foreground">
+              Ready to transform your business? Schedule a free consultation today
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Contact Form */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -15 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
             >
               <Card>
-                <CardHeader>
-                  <CardTitle className="text-2xl font-heading">Send us a message</CardTitle>
-                  <CardDescription>
-                    Fill out the form below and we'll respond within 24 hours
+                <CardHeader className="pb-4">
+                  <CardTitle className="text-xl">Send us a Message</CardTitle>
+                  <CardDescription className="text-sm">
+                    Fill out the form and we'll respond within 24 hours
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                       <FormField
                         control={form.control}
                         name="name"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Name</FormLabel>
+                            <FormLabel className="text-sm">Name</FormLabel>
                             <FormControl>
                               <Input
                                 placeholder="John Doe"
                                 {...field}
                                 data-testid="input-name"
+                                className="text-sm"
                               />
                             </FormControl>
                             <FormMessage />
@@ -113,13 +122,14 @@ export default function Contact() {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Email</FormLabel>
+                            <FormLabel className="text-sm">Email</FormLabel>
                             <FormControl>
                               <Input
                                 type="email"
                                 placeholder="john@example.com"
                                 {...field}
                                 data-testid="input-email"
+                                className="text-sm"
                               />
                             </FormControl>
                             <FormMessage />
@@ -132,11 +142,11 @@ export default function Contact() {
                         name="message"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Message</FormLabel>
+                            <FormLabel className="text-sm">Message</FormLabel>
                             <FormControl>
                               <Textarea
                                 placeholder="Tell us about your automation needs..."
-                                className="min-h-[150px]"
+                                className="resize-none min-h-[120px] text-sm"
                                 {...field}
                                 data-testid="input-message"
                               />
@@ -148,19 +158,12 @@ export default function Contact() {
 
                       <Button
                         type="submit"
-                        size="lg"
                         className="w-full"
                         disabled={contactMutation.isPending}
-                        data-testid="button-submit-contact"
+                        data-testid="button-submit"
                       >
-                        {contactMutation.isPending ? (
-                          "Sending..."
-                        ) : (
-                          <>
-                            Send Message
-                            <Send className="ml-2 h-4 w-4" />
-                          </>
-                        )}
+                        {contactMutation.isPending ? "Sending..." : "Send Message"}
+                        <Send className="ml-2 h-4 w-4" />
                       </Button>
                     </form>
                   </Form>
@@ -168,116 +171,137 @@ export default function Contact() {
               </Card>
             </motion.div>
 
-            {/* Contact Info & Calendar */}
+            {/* Contact Info */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 15 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              transition={{ duration: 0.3, delay: 0.2 }}
               className="space-y-6"
             >
               {/* Calendly Placeholder */}
-              <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
-                <CardHeader>
-                  <CardTitle className="text-2xl font-heading flex items-center gap-2">
-                    <Calendar className="h-6 w-6 text-primary" />
-                    Schedule a Call
-                  </CardTitle>
-                  <CardDescription>
-                    Book a free 30-minute consultation to discuss your needs
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="aspect-video bg-card rounded-lg flex items-center justify-center border-2 border-dashed border-border">
-                    <div className="text-center p-8">
-                      <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <Card>
+                <CardContent className="p-5">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Calendar className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold mb-2">Book a Call</h3>
                       <p className="text-sm text-muted-foreground mb-4">
-                        Calendly integration placeholder
+                        Schedule a free 30-minute consultation with our automation experts
                       </p>
-                      <Button variant="outline" data-testid="button-calendly">
-                        Book Appointment
+                      <Button variant="outline" className="w-full" data-testid="button-calendly">
+                        <Calendar className="mr-2 h-4 w-4" />
+                        Schedule Meeting
                       </Button>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Contact Information */}
+              {/* Contact Info Cards */}
               <Card>
-                <CardHeader>
-                  <CardTitle className="text-2xl font-heading">Contact Information</CardTitle>
-                  <CardDescription>
-                    Prefer to reach out directly? Here's how to find us
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Mail className="h-5 w-5 text-primary" />
-                    </div>
+                <CardContent className="p-5 space-y-4">
+                  <div className="flex items-start gap-3">
+                    <Mail className="h-5 w-5 text-primary mt-0.5" />
                     <div>
-                      <p className="font-medium mb-1">Email</p>
-                      <a
-                        href="mailto:hello@brooklynaiwizard.com"
-                        className="text-muted-foreground hover:text-primary transition-colors"
-                        data-testid="link-email"
-                      >
+                      <p className="text-sm font-medium">Email</p>
+                      <a href="mailto:hello@brooklynaiwizard.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                         hello@brooklynaiwizard.com
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Phone className="h-5 w-5 text-primary" />
-                    </div>
+                  <div className="flex items-start gap-3">
+                    <MapPin className="h-5 w-5 text-primary mt-0.5" />
                     <div>
-                      <p className="font-medium mb-1">Phone</p>
-                      <a
-                        href="tel:+15551234567"
-                        className="text-muted-foreground hover:text-primary transition-colors"
-                        data-testid="link-phone"
-                      >
-                        +1 (555) 123-4567
-                      </a>
+                      <p className="text-sm font-medium">Location</p>
+                      <p className="text-sm text-muted-foreground">
+                        Brooklyn, NY 11201
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="h-5 w-5 text-primary" />
-                    </div>
+                  <div className="flex items-start gap-3">
+                    <Clock className="h-5 w-5 text-primary mt-0.5" />
                     <div>
-                      <p className="font-medium mb-1">Location</p>
-                      <p className="text-muted-foreground">
-                        Brooklyn, NY 11201<br />
-                        United States
+                      <p className="text-sm font-medium">Business Hours</p>
+                      <p className="text-sm text-muted-foreground">
+                        Mon-Fri: 9AM - 6PM EST
                       </p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Business Hours */}
+              {/* Social Links */}
               <Card>
-                <CardHeader>
-                  <CardTitle className="text-xl font-heading">Business Hours</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Monday - Friday</span>
-                    <span className="font-medium">9:00 AM - 6:00 PM EST</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Saturday</span>
-                    <span className="font-medium">10:00 AM - 4:00 PM EST</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Sunday</span>
-                    <span className="font-medium">Closed</span>
+                <CardContent className="p-5">
+                  <h3 className="text-sm font-semibold mb-3">Follow Us</h3>
+                  <div className="flex gap-3">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="hover-elevate"
+                      data-testid="link-linkedin"
+                    >
+                      <SiLinkedin className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="hover-elevate"
+                      data-testid="link-twitter"
+                    >
+                      <SiX className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="hover-elevate"
+                      data-testid="link-facebook"
+                    >
+                      <SiFacebook className="h-4 w-4" />
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ/Quick Info */}
+      <section className="py-12 md:py-16 bg-accent/30">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-2xl md:text-3xl font-bold mb-6">Frequently Asked Questions</h2>
+            <div className="grid gap-4 text-left">
+              <Card>
+                <CardContent className="p-5">
+                  <h3 className="text-base font-semibold mb-2">How quickly can you get started?</h3>
+                  <p className="text-sm text-muted-foreground">
+                    We can typically begin implementation within 48 hours of your first consultation.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-5">
+                  <h3 className="text-base font-semibold mb-2">What industries do you serve?</h3>
+                  <p className="text-sm text-muted-foreground">
+                    We work with businesses across healthcare, e-commerce, real estate, professional services, and more.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-5">
+                  <h3 className="text-base font-semibold mb-2">Do you offer ongoing support?</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Yes! All plans include 24/7 monitoring and ongoing optimization to ensure peak performance.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </section>

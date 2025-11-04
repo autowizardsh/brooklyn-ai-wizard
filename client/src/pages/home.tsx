@@ -2,127 +2,127 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import {
-  Bot,
-  Database,
-  Mail,
-  BarChart3,
-  Code,
   ArrowRight,
   CheckCircle2,
   Zap,
   Shield,
   TrendingUp,
+  Star,
+  Users,
+  Clock,
 } from "lucide-react";
+import { services } from "@/data/services";
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+const fadeIn = {
+  initial: { opacity: 0, y: 15 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5 },
+  transition: { duration: 0.3 },
 };
 
 const staggerContainer = {
   animate: {
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.08,
     },
   },
 };
 
-const services = [
-  {
-    icon: Bot,
-    title: "AI Receptionist",
-    description: "24/7 intelligent voice and chat support that never sleeps",
-  },
-  {
-    icon: Database,
-    title: "CRM Automation",
-    description: "Streamline customer relationships with smart automation",
-  },
-  {
-    icon: Mail,
-    title: "Email & SMS Workflows",
-    description: "Automated messaging that engages at the right time",
-  },
-];
-
 const benefits = [
-  { icon: Zap, title: "10x Faster", description: "Automate repetitive tasks instantly" },
-  { icon: TrendingUp, title: "Boost Revenue", description: "Never miss a lead or opportunity" },
-  { icon: Shield, title: "Reliable", description: "Enterprise-grade security & uptime" },
+  { icon: Zap, title: "10x Faster", description: "Automate repetitive tasks" },
+  { icon: TrendingUp, title: "Boost Revenue", description: "Never miss a lead" },
+  { icon: Shield, title: "Enterprise-Grade", description: "Secure & reliable" },
 ];
 
 const stats = [
-  { value: "500+", label: "Businesses Automated" },
-  { value: "99.9%", label: "Uptime Guarantee" },
-  { value: "50M+", label: "Messages Processed" },
-  { value: "24/7", label: "Support Available" },
+  { value: "500+", label: "Businesses" },
+  { value: "99.9%", label: "Uptime" },
+  { value: "50M+", label: "Messages" },
+  { value: "24/7", label: "Support" },
+];
+
+const testimonials = [
+  {
+    quote: "Brooklyn AI Wizard transformed our practice. We're saving 20 hours per week.",
+    author: "Dr. Sarah Chen",
+    role: "Elite Dental",
+    rating: 5
+  },
+  {
+    quote: "The automation alone paid for itself in the first month.",
+    author: "James Liu",
+    role: "TechGear Founder",
+    rating: 5
+  }
 ];
 
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-background to-accent/20">
+      {/* Hero Section - Compact */}
+      <section className="relative max-h-[70vh] min-h-[500px] flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-background to-accent/10">
         {/* Animated Background */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-primary/10 animate-pulse" />
           <motion.div
-            className="absolute top-0 left-0 w-full h-full opacity-20"
+            className="absolute top-0 left-0 w-full h-full opacity-10"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.2 }}
-            transition={{ duration: 2 }}
+            animate={{ opacity: 0.1 }}
+            transition={{ duration: 1.5 }}
           >
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/30 rounded-full blur-3xl" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
+            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/40 rounded-full blur-3xl animate-pulse" />
+            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
           </motion.div>
         </div>
 
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
           <motion.div
-            className="max-w-4xl mx-auto text-center space-y-8"
+            className="max-w-4xl mx-auto text-center space-y-6"
             initial="initial"
             animate="animate"
             variants={staggerContainer}
           >
-            <motion.div variants={fadeInUp}>
-              <h1 className="text-5xl md:text-7xl font-heading font-bold mb-6 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-                Automate. Optimize. Scale.
+            <motion.div variants={fadeIn}>
+              <Badge className="mb-4" data-testid="badge-hero">
+                <Star className="h-3 w-3 mr-1" />
+                Trusted by 500+ Businesses
+              </Badge>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                Automate. Optimize. <span className="text-primary">Scale.</span>
               </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground mb-4">
-                Brooklyn AI Wizard helps your business grow with intelligent automation
+              <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-snug">
+                Transform your business operations with AI-powered automation. Save time, reduce costs, and never miss an opportunity.
               </p>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg" className="text-lg px-8 py-6" data-testid="button-hero-cta">
+            <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button asChild data-testid="button-hero-cta">
                 <Link href="/contact">
-                  Book a Free Consultation
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  Get Started Free
+                  <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6" data-testid="button-hero-portfolio">
+              <Button asChild variant="outline" data-testid="button-hero-portfolio">
                 <Link href="/portfolio">
-                  View Our Work
+                  View Case Studies
                 </Link>
               </Button>
             </motion.div>
 
             <motion.div
-              variants={fadeInUp}
-              className="pt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground"
+              variants={fadeIn}
+              className="pt-4 flex flex-wrap justify-center gap-4 text-xs text-muted-foreground"
             >
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-primary" />
-                <span>No Credit Card Required</span>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <span>No Credit Card</span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-primary" />
-                <span>Setup in 48 Hours</span>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <span>48hr Setup</span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-primary" />
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
                 <span>Cancel Anytime</span>
               </div>
             </motion.div>
@@ -130,62 +130,61 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-card border-y">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {/* Stats Section - Compact */}
+      <section className="py-12 bg-card border-y">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.05 }}
                 className="text-center"
+                data-testid={`stat-${index}`}
               >
-                <div className="text-3xl md:text-4xl font-heading font-bold text-primary mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
+                <div className="text-2xl md:text-3xl font-bold text-primary mb-1">{stat.value}</div>
+                <div className="text-xs md:text-sm text-muted-foreground">{stat.label}</div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Services Preview */}
-      <section className="py-24">
-        <div className="container mx-auto px-4">
+      {/* Services Preview - Compact Grid */}
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4">
-              Our Automation Solutions
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">
+              Automation Solutions
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Transform your business operations with cutting-edge AI automation
+            <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
+              Powerful AI tools to streamline your business operations
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {services.map((service, index) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-5xl mx-auto">
+            {services.slice(0, 3).map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.08 }}
               >
-                <Card className="h-full hover-elevate transition-all duration-300 hover:-translate-y-1" data-testid={`card-service-preview-${index}`}>
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center mb-4">
-                      <service.icon className="h-6 w-6 text-primary" />
+                <Card className="h-full hover-elevate transition-all duration-200 hover:scale-[1.02]" data-testid={`card-service-preview-${index}`}>
+                  <CardHeader className="pb-3">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                      <service.icon className="h-5 w-5 text-primary" />
                     </div>
-                    <CardTitle className="text-2xl font-heading">{service.title}</CardTitle>
-                    <CardDescription className="text-base">{service.description}</CardDescription>
+                    <CardTitle className="text-lg">{service.title}</CardTitle>
+                    <CardDescription className="text-sm leading-snug">{service.description}</CardDescription>
                   </CardHeader>
                 </Card>
               </motion.div>
@@ -193,79 +192,122 @@ export default function Home() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mt-12"
+            className="text-center mt-8"
           >
-            <Button asChild size="lg" variant="outline" data-testid="button-view-services">
+            <Button asChild variant="outline" data-testid="button-view-services">
               <Link href="/services">
                 View All Services
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </motion.div>
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="py-24 bg-accent/30">
-        <div className="container mx-auto px-4">
+      {/* Benefits Section - Compact */}
+      <section className="py-12 md:py-16 bg-accent/30">
+        <div className="container mx-auto px-4 md:px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4">
-              Why Choose Brooklyn AI Wizard?
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">
+              Why Choose Us
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              We deliver results that transform your bottom line
+            <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
+              Results that transform your bottom line
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {benefits.map((benefit, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.08 }}
                 className="text-center"
               >
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <benefit.icon className="h-8 w-8 text-primary" />
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3">
+                  <benefit.icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-2xl font-heading font-semibold mb-2">{benefit.title}</h3>
-                <p className="text-muted-foreground">{benefit.description}</p>
+                <h3 className="text-lg font-semibold mb-1.5">{benefit.title}</h3>
+                <p className="text-sm text-muted-foreground">{benefit.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24">
-        <div className="container mx-auto px-4">
+      {/* Testimonials Section - New */}
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-10"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">
+              Client Success Stories
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto">
+            {testimonials.map((testimonial, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="h-full">
+                  <CardContent className="p-5">
+                    <div className="flex gap-1 mb-3">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <Star key={i} className="h-4 w-4 fill-primary text-primary" />
+                      ))}
+                    </div>
+                    <p className="text-sm mb-4 leading-relaxed">"{testimonial.quote}"</p>
+                    <div>
+                      <p className="font-semibold text-sm">{testimonial.author}</p>
+                      <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section - Compact */}
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
             <Card className="bg-gradient-to-r from-primary/10 to-primary/5 border-primary/20">
-              <CardContent className="p-12 text-center">
-                <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">
+              <CardContent className="p-8 md:p-10 text-center">
+                <h2 className="text-2xl md:text-3xl font-bold mb-3">
                   Ready to Transform Your Business?
                 </h2>
-                <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                  Join hundreds of businesses already saving time and money with our automation solutions
+                <p className="text-sm md:text-base text-muted-foreground mb-6 max-w-2xl mx-auto">
+                  Join hundreds of businesses saving time and money with our automation solutions
                 </p>
-                <Button asChild size="lg" className="text-lg px-8 py-6" data-testid="button-cta-bottom">
+                <Button asChild size="lg" data-testid="button-cta-bottom">
                   <Link href="/contact">
-                    Schedule Your Free Consultation
-                    <ArrowRight className="ml-2 h-5 w-5" />
+                    Schedule Free Consultation
+                    <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
               </CardContent>
