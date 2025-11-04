@@ -1,0 +1,198 @@
+Create a modern, responsive business website for Brooklyn AI Wizard — an automation agency offering AI-driven business automation solutions (CRM, voice/chat bots, booking systems, marketing automations, etc.).
+
+The website should be clean, fast, SEO-friendly, and support light/dark themes.
+
+⚙️ Tech Stack
+
+Framework: Next.js 14 (App Router)
+
+Styling: Tailwind CSS + Shadcn/UI
+
+Animations: Framer Motion
+
+Dark/Light Theme: Next Themes (next-themes)
+
+UI Components: shadcn/ui
+
+Icons: lucide-react
+
+CMS (optional): Contentlayer or Sanity (for blog or portfolio section)
+
+Deployment: Vercel
+
+🧩 Website Structure
+1. Home Page
+
+Hero section with animated background (e.g., gradient, particles)
+
+Headline like:
+
+“Automate. Optimize. Scale. – Brooklyn AI Wizard helps your business grow with intelligent automation.”
+
+CTA: “Book a Free Consultation”
+
+Short demo or graphic showing automation in action
+
+2. Services Page
+
+List and describe automation solutions:
+
+AI Receptionist (Voice + Chat)
+
+CRM Automation
+
+Email & SMS Workflows
+
+Dashboard + Analytics Setup
+
+Website & Integration Services
+
+Include subtle animations or icons for each card.
+
+3. Portfolio / Case Studies
+
+Show real or example projects like:
+
+“Elite Dental Automation Example”
+
+“Salon AI Booking System”
+
+“E-commerce Marketing Automation”
+
+Each project card links to a detailed view with overview, stack, and results.
+
+4. Pricing Page
+
+Show 2–3 plans (Starter, Premium, Elite) with pricing tiers and features grid.
+Use elegant toggle for monthly/yearly display.
+
+5. About Page
+
+Tell your story:
+
+Who you are (Brooklyn AI Wizard)
+
+Your mission and expertise
+
+Technologies you use (OpenAI, Twilio, ElevenLabs, etc.)
+
+Call-to-action at the end
+
+6. Contact Page
+
+Inquiry form (name, email, message)
+
+Integrated Calendly or booking link
+
+Business contact info
+
+Social links
+
+7. Legal Pages
+
+Terms of Service
+
+Privacy Policy
+
+(Optional) Service Agreement Download link (PDF)
+
+🎨 Design Guidelines
+
+Themes:
+
+Light Mode: White + subtle gray background, primary accent in electric blue or emerald.
+
+Dark Mode: Deep charcoal background, neon cyan or violet accents.
+
+Fonts:
+
+Headings: Poppins or Inter Tight
+
+Body: Inter or DM Sans
+
+Style Keywords:
+Modern • Futuristic • Techy • Elegant • Clean • Animated
+
+Animations:
+
+Framer Motion fade-ins and scroll animations
+
+Hover effects on cards
+
+Subtle transitions between dark/light modes
+
+🧠 Features
+
+Dark/Light mode toggle
+
+Responsive design (mobile-first)
+
+SEO-friendly metadata
+
+Reusable components for sections
+
+Contact form with form validation (React Hook Form)
+
+Newsletter subscription (optional)
+
+Integration placeholders for OpenAI, Twilio, etc.
+
+Analytics setup (Vercel Analytics or Google)
+
+📜 Prompt for Replit Agent
+
+Here’s what you can copy-paste directly into Replit’s AI agent:
+
+🧠 Replit Agent Prompt:
+
+Build a complete Next.js 14 website for my automation agency called Brooklyn AI Wizard.
+The website should look modern, futuristic, and professional, and support both dark and light themes using next-themes.
+Use Tailwind CSS, shadcn/ui, and Framer Motion for smooth animations.
+
+Structure:
+
+Home Page (hero section, about, services preview, CTA)
+
+Services Page (detailed automation offerings)
+
+Portfolio/Case Studies Page (cards with project details)
+
+Pricing Page (three pricing tiers)
+
+About Page (mission, tools, team)
+
+Contact Page (form + booking link)
+
+Footer with links + dark/light toggle
+
+Style Guide:
+
+Primary colors: neon cyan or electric blue (accents), dark charcoal background for dark mode
+
+Fonts: Inter and Poppins
+
+Smooth scroll animations (Framer Motion)
+
+Use lucide-react icons
+
+Content Goals:
+
+Emphasize that Brooklyn AI Wizard helps businesses grow using automation (AI receptionists, CRM automation, marketing automations, etc.)
+
+Include a “Book a Consultation” CTA in multiple sections
+
+Show example projects like “Elite Dental Automation” and “AI Booking System”
+
+Technical Requirements:
+
+App Router (Next.js 14)
+
+Dark/light mode toggle using next-themes
+
+SEO metadata
+
+Contact form with React Hook Form
+
+Deploy-ready for Vercel
+
+Create a clean, reusable component structure, and make sure all pages are mobile-responsive.
