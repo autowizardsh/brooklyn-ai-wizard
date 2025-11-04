@@ -1,20 +1,28 @@
 # Brooklyn AI Wizard - Business Automation Website
 
 ## Overview
-A modern, responsive business website for Brooklyn AI Wizard, an automation agency offering AI-driven business automation solutions. The site features a sleek design with dark/light theme support, smooth animations, and comprehensive content across multiple pages.
+A modern, responsive business website for Brooklyn AI Wizard, an automation agency offering AI-driven business automation solutions. The site features a sleek **black + orange color scheme** with dark/light theme support, fast smooth animations, and comprehensive content across multiple pages. All data is organized in easy-to-edit constant files for simple content management.
 
 ## Current State
-- **Status**: Fully functional MVP with all core pages implemented
+- **Status**: ✅ Fully functional MVP with modern compact design
 - **Last Updated**: November 4, 2025
+- **Design**: Modern black + orange color scheme, compact UI, high content density
 - **Tech Stack**: React, TypeScript, Tailwind CSS, Shadcn UI, Framer Motion, Wouter, Express.js
 
-## Recent Changes
-- Implemented complete website with 8 pages (Home, Services, Portfolio, Pricing, About, Contact, Terms, Privacy)
-- Added dark/light theme toggle using custom ThemeProvider
-- Integrated Framer Motion for smooth scroll animations and transitions
-- Implemented contact form with backend API validation
-- Fixed DOM nesting issues with Link/Button components (partial - in progress)
-- Added comprehensive data-testid attributes for testing
+## Recent Changes (November 4, 2025)
+- **Major Design Overhaul**: Replaced old cyan/blue theme with modern black + orange color scheme
+  - Dark mode: Deep black (#0A0A0A) backgrounds with vibrant orange (#FF6B35) accents
+  - Light mode: Clean white backgrounds with orange highlights
+- **Compact Modern UI**: Reduced font sizes, smaller buttons, tighter spacing for increased content density
+  - Hero headings: text-3xl to text-5xl (down from text-7xl)
+  - Section padding: py-12 to py-16 (down from py-24)
+  - Buttons: Default size (down from lg)
+- **Data Organization**: Extracted all content into organized constants files
+  - Services: `client/src/data/services.ts`
+  - Portfolio: `client/src/data/portfolio.ts`
+  - Pricing: `client/src/data/pricing.ts`
+- **Enhanced Animations**: Faster transitions (0.3s), modern micro-interactions, smooth Framer Motion effects
+- **Full E2E Testing**: Verified all pages, theme switching, and contact form functionality
 
 ## Project Architecture
 
@@ -53,18 +61,21 @@ A modern, responsive business website for Brooklyn AI Wizard, an automation agen
 ## Design System
 
 ### Colors
-- **Light Mode**: White background, subtle gray tones, electric blue accents (#0EA5E9)
-- **Dark Mode**: Deep charcoal background (#0F172A), neon cyan accents (#06B6D4)
+- **Primary**: Orange (#FF6B35) - vibrant, energetic, modern
+- **Light Mode**: White background (#FFFFFF), subtle gray tones, orange accents
+- **Dark Mode**: Deep black background (#0A0A0A), dark gray surfaces, vibrant orange accents
 
 ### Typography
 - **Headings**: Poppins (via `font-heading` class)
 - **Body**: Inter (via `font-sans` class)
 
 ### Animations
+- **Fast & Smooth**: 0.3s transitions for modern feel
 - Framer Motion fade-in-up animations on scroll
-- Hover elevations using custom `hover-elevate` utility class
+- Hover elevations using custom `hover-elevate` utility class (0.2s duration)
+- Scale transforms on interactive elements
 - Smooth theme transitions
-- Animated gradient backgrounds
+- Animated gradient backgrounds in hero sections
 
 ### Components
 - All interactive elements use Shadcn UI components
@@ -86,14 +97,20 @@ A modern, responsive business website for Brooklyn AI Wizard, an automation agen
 11. ✅ Legal pages (Terms, Privacy)
 12. ✅ Comprehensive testing attributes
 
-## Known Issues & TODOs
-- **In Progress**: Fix remaining Link/Button nesting issues across all pages
-  - Need to convert `<Link><Button/></Link>` to `<Button asChild><Link/></Button>`
-  - Affects: home.tsx, services.tsx, portfolio.tsx, pricing.tsx, about.tsx, not-found.tsx
-- **Future**: Implement actual Calendly integration on contact page
-- **Future**: Add functional newsletter subscription backend
-- **Future**: Add CMS integration for blog/portfolio content
-- **Future**: Implement analytics (Vercel Analytics or Google Analytics)
+## Content Management
+All website content is now organized in easy-to-edit constants files:
+- **Services** (`client/src/data/services.ts`): 6 automation services with icons, titles, descriptions, features
+- **Portfolio** (`client/src/data/portfolio.ts`): 6 client projects with images, details, case studies, tech stacks
+- **Pricing** (`client/src/data/pricing.ts`): 3 pricing tiers with features, prices, and highlights
+
+To update content, simply edit these constant files - no database or backend changes needed.
+
+## Future Enhancements
+- **Calendly Integration**: Replace placeholder with actual booking widget on contact page
+- **Newsletter Backend**: Add functional newsletter subscription with email service
+- **Blog/CMS**: Add content management for blog posts and case studies
+- **Analytics**: Implement Vercel Analytics or Google Analytics
+- **Performance**: Add image optimization and lazy loading
 
 ## Environment
 - Server runs on port 5000
@@ -101,11 +118,12 @@ A modern, responsive business website for Brooklyn AI Wizard, an automation agen
 - Backend uses Express.js with TypeScript
 
 ## User Preferences
-- Modern, futuristic design aesthetic
-- Clean layouts with ample white space
-- Smooth, subtle animations
-- Professional business tone
-- Mobile-first responsive design
+- **Modern, sleek design**: Black + orange color scheme for contemporary feel
+- **Compact UI**: High content density, smaller typography, efficient use of space
+- **Fast animations**: Quick 0.3s transitions, modern micro-interactions
+- **Easy content editing**: All data in constants files, no database needed
+- **Professional business tone**: Clean, confident, tech-forward
+- **Mobile-first responsive design**: Works perfectly on all devices
 
 ## Testing
 All interactive elements have `data-testid` attributes for automated testing:
