@@ -1,205 +1,148 @@
-# Brooklyn AI Wizard - Design Guidelines
+# Brooklyn AI Wizard - Modern Design System
 
-## Design Approach
-**Reference-Based Approach**: Modern tech/SaaS aesthetic drawing inspiration from Vercel, Linear, and Stripe - emphasizing futuristic automation with clean, elegant interfaces and strategic animations.
+## Color Palette
 
-**Design Keywords**: Modern • Futuristic • Techy • Elegant • Clean • Animated
+### Dark Mode (Primary)
+- **Background**: Pure black (#000000) and dark gray (#0A0A0A)
+- **Surface**: Dark charcoal (#121212, #1A1A1A)
+- **Primary**: Vibrant orange (#FF6B35, #FF8C42)
+- **Accent**: Deep orange (#FF4500, #FF6347)
+- **Text**: Pure white (#FFFFFF), light gray (#E0E0E0), muted gray (#999999)
+- **Border**: Subtle gray (#222222, #2A2A2A)
 
----
+### Light Mode
+- **Background**: Pure white (#FFFFFF), light gray (#F8F8F8)
+- **Surface**: Off-white (#FAFAFA, #F5F5F5)
+- **Primary**: Bright orange (#FF6B35, #FF5722)
+- **Accent**: Dark orange (#E64A19)
+- **Text**: Pure black (#000000), dark gray (#333333), muted gray (#666666)
+- **Border**: Light gray (#E0E0E0, #D0D0D0)
 
-## Core Design Elements
+## Typography
 
-### A. Typography
-**Headings**: Poppins or Inter Tight
-- Hero Headlines: text-5xl to text-7xl, font-bold
-- Section Titles: text-3xl to text-4xl, font-semibold
-- Card Titles: text-xl to text-2xl, font-semibold
+### Font Families
+- **Headings**: Inter, system-ui, sans-serif (clean, modern)
+- **Body**: Inter, system-ui, sans-serif (consistent throughout)
+- **Monospace**: 'JetBrains Mono', monospace (for code/technical content)
 
-**Body**: Inter or DM Sans
-- Primary Text: text-base to text-lg, font-normal
-- Supporting Text: text-sm, font-normal
-- Captions: text-xs, font-medium
+### Font Scales (Reduced for Modern Look)
+- **Hero**: text-4xl md:text-5xl (previously 5xl/7xl) - Smaller, sleeker
+- **H1**: text-3xl md:text-4xl (previously 4xl/5xl)
+- **H2**: text-2xl md:text-3xl (previously 3xl/4xl)
+- **H3**: text-xl md:text-2xl (previously 2xl/3xl)
+- **Body**: text-sm md:text-base (tighter, more content)
+- **Small**: text-xs md:text-sm
 
-### B. Color Themes
+### Font Weights
+- **Bold**: font-bold (700) for headings
+- **Semibold**: font-semibold (600) for subheadings
+- **Medium**: font-medium (500) for emphasis
+- **Normal**: font-normal (400) for body text
 
-**Light Mode**:
-- Background: White with subtle gray (#F9FAFB, #F3F4F6)
-- Text: Dark gray to black (#111827, #374151)
-- Primary Accent: Electric blue (#0EA5E9) or Emerald (#10B981)
-- Card Backgrounds: White with subtle shadows
+## Spacing & Layout
 
-**Dark Mode**:
-- Background: Deep charcoal (#0F172A, #1E293B)
-- Text: White to light gray (#F8FAFC, #CBD5E1)
-- Primary Accent: Neon cyan (#06B6D4) or Violet (#8B5CF6)
-- Card Backgrounds: Elevated dark (#1E293B, #334155) with glows
+### Compact Spacing
+- **Section Padding**: py-12 md:py-16 (previously py-24) - More content per screen
+- **Container Padding**: px-4 md:px-6 (tighter margins)
+- **Card Padding**: p-4 md:p-6 (previously p-6/p-8)
+- **Gap**: gap-4 md:gap-6 (previously gap-6/gap-8)
 
-### C. Layout System
-**Spacing Units**: Tailwind units of 4, 6, 8, 12, 16, 20, 24 (p-4, gap-8, py-12, etc.)
+### Content Density
+- Reduce vertical spacing between elements
+- Increase information per viewport
+- Tighter line heights (leading-tight, leading-snug)
+- More compact cards and sections
 
-**Container Strategy**:
-- Max-width: max-w-7xl for main content sections
-- Section Padding: py-16 to py-24 on desktop, py-12 on mobile
-- Grid Layouts: grid-cols-1 md:grid-cols-2 lg:grid-cols-3 for services/portfolio cards
-
----
-
-## Page-Specific Designs
-
-### Home Page
-**Hero Section**: 
-- Full viewport height (min-h-screen) with animated gradient or particle background
-- Large centered headline with gradient text effect
-- Primary CTA button: "Book a Free Consultation" (prominent, glowing effect)
-- Short demo graphic or animation showing automation in action below headline
-- Use hero background image with overlay gradient for depth
-
-**Services Preview**: 
-- 3-column grid showcasing key automation services
-- Each card with icon, title, brief description, and "Learn More" link
-- Subtle hover animations (lift + glow effect)
-
-**Additional Sections**:
-- Trust/social proof section with client logos or testimonials
-- Process/How It Works section (3-4 steps with icons and connectors)
-- Final CTA section before footer with booking emphasis
-
-### Services Page
-**Layout**: 
-- Detailed service cards in 2-column grid (stacks to 1 on mobile)
-- Each card contains: Lucide icon, service title, detailed description, key features list, CTA
-- Alternating card layouts (image left/right) for visual interest
-
-**Services to Feature**:
-1. AI Receptionist (Voice + Chat)
-2. CRM Automation
-3. Email & SMS Workflows
-4. Dashboard + Analytics Setup
-5. Website & Integration Services
-
-### Portfolio/Case Studies
-**Card Grid**: 
-- Masonry or standard 3-column grid layout
-- Project cards with featured image, title, brief description, and "View Details" CTA
-- Hover effect reveals additional details
-
-**Featured Projects**:
-- Elite Dental Automation Example
-- Salon AI Booking System
-- E-commerce Marketing Automation
-
-**Detail Pages**: 
-- Large project hero image
-- Overview section with problem/solution/results
-- Technology stack used
-- Visual results (metrics, screenshots)
-
-### Pricing Page
-**Layout**: 
-- 3-column pricing cards (Starter, Premium, Elite)
-- Center card (Premium) slightly elevated/highlighted
-- Elegant toggle switch for Monthly/Yearly display at top
-- Each card: Plan name, price, feature list with checkmarks, CTA button
-- Feature comparison table below cards
-
-### About Page
-**Story Section**: 
-- Split layout with text + image/graphic
-- Mission statement prominently displayed
-- Technology showcase with logo grid (OpenAI, Twilio, ElevenLabs, etc.)
-- Team section (if applicable)
-- Closing CTA for consultation
-
-### Contact Page
-**Two-Column Layout**:
-- Left: Contact form (name, email, message fields) with validation states
-- Right: Calendly embed placeholder, business contact info, social links
-- Form uses clean input styling with focus states
-
----
-
-## Component Library
-
-### Navigation
-- Sticky header with blur backdrop effect
-- Logo left, navigation links center/right, dark/light toggle far right
-- Mobile: Hamburger menu with smooth slide-in drawer
+## Components
 
 ### Buttons
-**Primary CTA**: 
-- Rounded corners (rounded-lg), gradient or solid accent color
-- Glow/shadow effect on hover
-- px-6 py-3 sizing
-
-**Secondary**: 
-- Outlined style with border in accent color
-- Transparent background, fills on hover
-
-**Buttons on Images**: Blurred background (backdrop-blur-sm bg-white/20 dark:bg-black/20)
+- **Size**: Smaller by default
+  - Default: px-4 py-2 text-sm (previously px-6 py-3)
+  - Large: px-6 py-2.5 text-base (previously px-8 py-6)
+  - Small: px-3 py-1.5 text-xs
+- **Border Radius**: rounded-md (sharp, modern)
+- **Variants**:
+  - Primary: bg-primary (orange) text-white
+  - Secondary: bg-secondary (gray) text-foreground
+  - Outline: border-2 border-primary text-primary hover:bg-primary/10
 
 ### Cards
-- Rounded corners (rounded-xl)
-- Border or subtle shadow
-- Padding: p-6 to p-8
-- Hover: Lift effect (translate-y) + enhanced shadow/glow
+- **Background**: Subtle contrast from page background
+- **Border**: 1px solid border-color (very subtle)
+- **Radius**: rounded-lg (8px)
+- **Shadow**: Minimal or none (flat, modern aesthetic)
+- **Padding**: p-4 md:p-6 (compact)
 
-### Forms
-- Input fields with border, rounded-md
-- Focus states with accent color ring
-- Labels above inputs (text-sm font-medium)
-- Validation error states in red
+### Animations (Modern & Subtle)
+- **Micro-interactions**: Scale on hover (scale-105), subtle shadows
+- **Page transitions**: Smooth fade-ins, slide-ups (faster: 0.3s)
+- **Parallax effects**: Subtle background movement on scroll
+- **Hover states**: Quick transitions (150ms), scale transforms
+- **Loading**: Skeleton screens, smooth spinners
 
-### Icons
-- Lucide React icons throughout
-- Size: w-6 h-6 for standard, w-8 h-8 to w-12 h-12 for features
-- Accent color for icons in dark mode, darker in light mode
+## Modern Design Principles
 
----
+### Visual Hierarchy
+- Use size contrast sparingly (smaller differences)
+- Rely on weight and color for hierarchy
+- Tight spacing creates density and modernness
+- Clean, minimal borders
 
-## Animations
+### Content Strategy
+- More information visible per screen
+- Scannable content with clear headings
+- Compact cards showing key metrics
+- Dense but not cluttered
 
-**Scroll Animations** (Framer Motion):
-- Fade-in-up for section content on scroll
-- Stagger children for card grids
-- Viewport threshold: 0.1-0.2
+### Color Usage
+- **Orange accent**: Use sparingly for CTAs, highlights, important elements
+- **Black/White**: Primary content colors
+- **Gray tones**: Support content, borders, subtle backgrounds
+- **High contrast**: Ensure accessibility while maintaining modern look
 
-**Interactive**:
-- Smooth hover transitions (0.2s to 0.3s duration)
-- Button scale on click (scale-95)
-- Card lift on hover (hover:-translate-y-2)
+### Motion Design
+- **Purposeful**: Every animation should have meaning
+- **Fast**: 150-300ms transitions (nothing slow)
+- **Smooth**: Use ease-out, ease-in-out curves
+- **Subtle**: Micro-interactions, not flashy effects
+- **Performance**: GPU-accelerated transforms only
 
-**Theme Transitions**:
-- Smooth color transitions between light/dark mode (transition-colors duration-300)
+## Page-Specific Guidelines
 
-**Hero Background**:
-- Animated gradient or particle system (subtle movement)
+### Homepage
+- Compact hero (max-h-[70vh] instead of min-h-[90vh])
+- Quick value proposition
+- Dense stats section
+- Compact service preview cards
+- Multiple content sections in one scroll
 
----
+### Services
+- Grid layout with small, info-dense cards
+- Quick-scan feature lists
+- Compact process timeline
+- Less whitespace, more content
 
-## Images
+### Portfolio
+- Tight grid of project cards
+- Compact modal overlays
+- Quick-read case study format
+- Dense metrics display
 
-**Hero Image**: 
-- Abstract tech/AI visualization or custom gradient background with geometric patterns
-- Overlay gradient for text readability
-- Full-width, positioned behind hero content
+### Pricing
+- Compact pricing cards
+- Smaller feature lists with checkmarks
+- Tight comparison table
+- Clear, minimal design
 
-**Service/Feature Icons**: 
-- Use Lucide React icons, no custom images needed
+### Contact
+- Compact form layout
+- Small input fields
+- Inline labels
+- Quick, efficient design
 
-**Portfolio/Case Study Images**: 
-- Project mockups or screenshots
-- Consistent aspect ratio (16:9 or 4:3)
-- Rounded corners matching card style
-
-**About Page**: 
-- Team photo or workspace image (if applicable)
-- Technology logo grid (partner/tool logos)
-
----
-
-## Footer
-- Multi-column layout (Services, Company, Legal, Newsletter)
-- Newsletter signup form with email input + submit
-- Social media icons
-- Dark/light mode toggle included
-- Copyright and legal links at bottom
+## Responsive Design
+- Mobile-first with compact layouts
+- Breakpoints: sm:640px, md:768px, lg:1024px, xl:1280px
+- Stack vertically on mobile
+- Maintain density on larger screens
+- Never sacrifice usability for aesthetics
