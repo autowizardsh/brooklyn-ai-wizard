@@ -21,40 +21,38 @@ export function Navigation() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <nav className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/">
-          <a className="flex items-center gap-2 font-heading text-xl font-bold hover-elevate rounded-md px-2 py-1 transition-colors" data-testid="link-home">
-            <Sparkles className="h-6 w-6 text-primary" />
-            <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              Brooklyn AI Wizard
-            </span>
-          </a>
+        <Link href="/" className="flex items-center gap-2 font-heading text-xl font-bold hover-elevate rounded-md px-2 py-1 transition-colors" data-testid="link-home">
+          <Sparkles className="h-6 w-6 text-primary" />
+          <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+            Brooklyn AI Wizard
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href}>
-              <a
-                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors hover-elevate ${
-                  location === link.href
-                    ? "text-foreground"
-                    : "text-muted-foreground"
-                }`}
-                data-testid={`link-${link.label.toLowerCase()}`}
-              >
-                {link.label}
-              </a>
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`px-4 py-2 text-sm font-medium rounded-md transition-colors hover-elevate ${
+                location === link.href
+                  ? "text-foreground"
+                  : "text-muted-foreground"
+              }`}
+              data-testid={`link-${link.label.toLowerCase()}`}
+            >
+              {link.label}
             </Link>
           ))}
         </div>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/contact">
-            <Button className="hidden md:inline-flex" data-testid="button-cta-nav">
+          <Button asChild className="hidden md:inline-flex" data-testid="button-cta-nav">
+            <Link href="/contact">
               Get Started
-            </Button>
-          </Link>
+            </Link>
+          </Button>
 
           {/* Mobile Menu Button */}
           <Button
@@ -80,29 +78,30 @@ export function Navigation() {
           >
             <div className="container mx-auto py-4 px-4 flex flex-col gap-2">
               {navLinks.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  <a
-                    className={`block px-4 py-3 text-sm font-medium rounded-md transition-colors hover-elevate ${
-                      location === link.href
-                        ? "bg-accent text-foreground"
-                        : "text-muted-foreground"
-                    }`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    data-testid={`link-mobile-${link.label.toLowerCase()}`}
-                  >
-                    {link.label}
-                  </a>
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`block px-4 py-3 text-sm font-medium rounded-md transition-colors hover-elevate ${
+                    location === link.href
+                      ? "bg-accent text-foreground"
+                      : "text-muted-foreground"
+                  }`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  data-testid={`link-mobile-${link.label.toLowerCase()}`}
+                >
+                  {link.label}
                 </Link>
               ))}
-              <Link href="/contact">
-                <Button
-                  className="w-full mt-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                  data-testid="button-cta-mobile"
-                >
+              <Button
+                asChild
+                className="w-full mt-2"
+                onClick={() => setMobileMenuOpen(false)}
+                data-testid="button-cta-mobile"
+              >
+                <Link href="/contact">
                   Get Started
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </motion.div>
         )}

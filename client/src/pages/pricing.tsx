@@ -135,6 +135,7 @@ export default function Pricing() {
                       ? "border-primary shadow-lg shadow-primary/20 bg-gradient-to-b from-primary/5 to-transparent"
                       : ""
                   }`}
+                  data-testid={`card-pricing-${plan.name.toLowerCase()}`}
                 >
                   {plan.popular && (
                     <div className="absolute -top-4 left-1/2 -translate-x-1/2">
@@ -162,17 +163,18 @@ export default function Pricing() {
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-6">
-                    <Link href="/contact">
-                      <Button
-                        className="w-full"
-                        variant={plan.popular ? "default" : "outline"}
-                        size="lg"
-                        data-testid={`button-plan-${plan.name.toLowerCase()}`}
-                      >
+                    <Button
+                      asChild
+                      className="w-full"
+                      variant={plan.popular ? "default" : "outline"}
+                      size="lg"
+                      data-testid={`button-plan-${plan.name.toLowerCase()}`}
+                    >
+                      <Link href="/contact">
                         Get Started
                         <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                     <div className="space-y-3">
                       {plan.features.map((feature, idx) => (
                         <div key={idx} className="flex items-start gap-3">
@@ -324,12 +326,12 @@ export default function Pricing() {
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
               Schedule a free consultation and we'll help you choose the perfect solution
             </p>
-            <Link href="/contact">
-              <Button size="lg" className="text-lg px-8 py-6" data-testid="button-pricing-cta">
+            <Button asChild size="lg" className="text-lg px-8 py-6" data-testid="button-pricing-cta">
+              <Link href="/contact">
                 Talk to Our Team
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </motion.div>
         </div>
       </section>

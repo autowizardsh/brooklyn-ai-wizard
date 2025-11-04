@@ -19,12 +19,12 @@ export default function NotFound() {
             Sorry, the page you're looking for doesn't exist or has been moved.
           </p>
           <div className="flex gap-4 justify-center">
-            <Link href="/">
-              <Button size="lg" data-testid="button-home">
+            <Button asChild size="lg" data-testid="button-home">
+              <Link href="/">
                 <Home className="mr-2 h-5 w-5" />
                 Go Home
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <Button
               variant="outline"
               size="lg"

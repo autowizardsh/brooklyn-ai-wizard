@@ -140,7 +140,7 @@ export default function Services() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full hover-elevate transition-all duration-300">
+                <Card className="h-full hover-elevate transition-all duration-300" data-testid={`card-service-${index}`}>
                   <CardHeader>
                     <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                       <service.icon className="h-7 w-7 text-primary" />
@@ -219,12 +219,12 @@ export default function Services() {
                 <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
                   Schedule a free consultation to discuss how we can transform your business
                 </p>
-                <Link href="/contact">
-                  <Button size="lg" className="text-lg px-8 py-6" data-testid="button-services-cta">
+                <Button asChild size="lg" className="text-lg px-8 py-6" data-testid="button-services-cta">
+                  <Link href="/contact">
                     Get Started Today
                     <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </CardContent>
             </Card>
           </motion.div>

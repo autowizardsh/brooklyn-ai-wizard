@@ -143,7 +143,7 @@ export default function Portfolio() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full overflow-hidden hover-elevate transition-all duration-300 group">
+                <Card className="h-full overflow-hidden hover-elevate transition-all duration-300 group" data-testid={`card-project-${project.id}`}>
                   <div className="aspect-video overflow-hidden">
                     <img
                       src={project.image}
@@ -251,12 +251,12 @@ export default function Portfolio() {
               </div>
 
               <div className="mt-8 pt-6 border-t">
-                <Link href="/contact">
-                  <Button size="lg" className="w-full" data-testid="button-project-cta">
+                <Button asChild size="lg" className="w-full" data-testid="button-project-cta">
+                  <Link href="/contact">
                     Start Your Success Story
                     <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
           </motion.div>
@@ -279,12 +279,12 @@ export default function Portfolio() {
                 <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
                   Let's discuss how automation can transform your business like it has for our clients
                 </p>
-                <Link href="/contact">
-                  <Button size="lg" className="text-lg px-8 py-6" data-testid="button-portfolio-cta">
+                <Button asChild size="lg" className="text-lg px-8 py-6" data-testid="button-portfolio-cta">
+                  <Link href="/contact">
                     Book Your Free Consultation
                     <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </CardContent>
             </Card>
           </motion.div>

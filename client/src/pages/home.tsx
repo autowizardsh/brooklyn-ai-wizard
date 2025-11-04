@@ -96,17 +96,17 @@ export default function Home() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact">
-                <Button size="lg" className="text-lg px-8 py-6" data-testid="button-hero-cta">
+              <Button asChild size="lg" className="text-lg px-8 py-6" data-testid="button-hero-cta">
+                <Link href="/contact">
                   Book a Free Consultation
                   <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-              <Link href="/portfolio">
-                <Button variant="outline" size="lg" className="text-lg px-8 py-6" data-testid="button-hero-portfolio">
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6" data-testid="button-hero-portfolio">
+                <Link href="/portfolio">
                   View Our Work
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </motion.div>
 
             <motion.div
@@ -179,7 +179,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full hover-elevate transition-all duration-300 hover:-translate-y-1">
+                <Card className="h-full hover-elevate transition-all duration-300 hover:-translate-y-1" data-testid={`card-service-preview-${index}`}>
                   <CardHeader>
                     <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center mb-4">
                       <service.icon className="h-6 w-6 text-primary" />
@@ -198,12 +198,12 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mt-12"
           >
-            <Link href="/services">
-              <Button size="lg" variant="outline" data-testid="button-view-services">
+            <Button asChild size="lg" variant="outline" data-testid="button-view-services">
+              <Link href="/services">
                 View All Services
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </motion.div>
         </div>
       </section>
@@ -262,12 +262,12 @@ export default function Home() {
                 <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
                   Join hundreds of businesses already saving time and money with our automation solutions
                 </p>
-                <Link href="/contact">
-                  <Button size="lg" className="text-lg px-8 py-6" data-testid="button-cta-bottom">
+                <Button asChild size="lg" className="text-lg px-8 py-6" data-testid="button-cta-bottom">
+                  <Link href="/contact">
                     Schedule Your Free Consultation
                     <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </CardContent>
             </Card>
           </motion.div>

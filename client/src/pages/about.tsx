@@ -250,12 +250,12 @@ export default function About() {
                 <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
                   Join the hundreds of businesses that trust Brooklyn AI Wizard with their automation
                 </p>
-                <Link href="/contact">
-                  <Button size="lg" className="text-lg px-8 py-6" data-testid="button-about-cta">
+                <Button asChild size="lg" className="text-lg px-8 py-6" data-testid="button-about-cta">
+                  <Link href="/contact">
                     Start Your Journey
                     <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </CardContent>
             </Card>
           </motion.div>
