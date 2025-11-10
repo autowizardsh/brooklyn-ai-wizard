@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, Calendar, Send, Clock } from "lucide-react";
+import { Mail, MapPin, Calendar, Send, Clock, Phone } from "lucide-react";
 import { SiLinkedin, SiX, SiFacebook } from "react-icons/si";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -206,8 +206,18 @@ export default function Contact() {
                     <Mail className="h-5 w-5 text-primary mt-0.5" />
                     <div>
                       <p className="text-sm font-medium">Email</p>
-                      <a href="mailto:hello@brooklynaiwizard.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                        hello@brooklynaiwizard.com
+                      <a href="mailto:autowizard01@gmail.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                        autowizard01@gmail.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Phone className="h-5 w-5 text-primary mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium">Phone</p>
+                      <a href="tel:+13477499169" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                        +1 (347) 749-9169
                       </a>
                     </div>
                   </div>
@@ -217,7 +227,8 @@ export default function Contact() {
                     <div>
                       <p className="text-sm font-medium">Location</p>
                       <p className="text-sm text-muted-foreground">
-                        Brooklyn, NY 11201
+                        2215 Ave U<br />
+                        Brooklyn, New York 11229
                       </p>
                     </div>
                   </div>

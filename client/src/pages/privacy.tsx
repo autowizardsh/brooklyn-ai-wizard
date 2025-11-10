@@ -178,9 +178,9 @@ export default function Privacy() {
                 </p>
                 <p className="mt-4">
                   Brooklyn AI Wizard<br />
-                  Email: privacy@brooklynaiwizard.com<br />
-                  Phone: +1 (555) 123-4567<br />
-                  Address: Brooklyn, NY 11201, United States
+                  Email: autowizard01@gmail.com<br />
+                  Phone: +1 (347) 749-9169<br />
+                  Address: 2215 Ave U, Brooklyn, New York 11229
                 </p>
               </section>
             </div>
