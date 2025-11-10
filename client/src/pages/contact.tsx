@@ -4,15 +4,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, Calendar, Send, Clock, Phone } from "lucide-react";
-import { SiLinkedin, SiX, SiFacebook } from "react-icons/si";
+import { Mail, MapPin, Send, Clock, Phone } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertContactSchema, type InsertContact } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import emailjs from '@emailjs/browser';
+import { useState } from "react";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 15 },
@@ -22,6 +21,7 @@ const fadeInUp = {
 
 export default function Contact() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<InsertContact>({
     resolver: zodResolver(insertContactSchema),
@@ -32,28 +32,37 @@ export default function Contact() {
     },
   });
 
-  const contactMutation = useMutation({
-    mutationFn: async (data: InsertContact) => {
-      return await apiRequest("POST", "/api/contact", data);
-    },
-    onSuccess: () => {
+  const onSubmit = async (data: InsertContact) => {
+    setIsSubmitting(true);
+    
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: data.name,
+          from_email: data.email,
+          message: data.message,
+          to_name: "Brooklyn AI Wizard",
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+
       toast({
         title: "Message sent!",
         description: "We'll get back to you within 24 hours.",
       });
       form.reset();
-    },
-    onError: () => {
+    } catch (error) {
+      console.error("EmailJS error:", error);
       toast({
         title: "Error",
         description: "Failed to send message. Please try again.",
         variant: "destructive",
       });
-    },
-  });
-
-  const onSubmit = (data: InsertContact) => {
-    contactMutation.mutate(data);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -72,7 +81,7 @@ export default function Contact() {
               Let's Talk Automation
             </h1>
             <p className="text-base md:text-lg text-muted-foreground">
-              Ready to transform your business? Schedule a free consultation today
+              Ready to transform your business? Send us a message today
             </p>
           </motion.div>
         </div>
@@ -159,10 +168,10 @@ export default function Contact() {
                       <Button
                         type="submit"
                         className="w-full"
-                        disabled={contactMutation.isPending}
+                        disabled={isSubmitting}
                         data-testid="button-submit"
                       >
-                        {contactMutation.isPending ? "Sending..." : "Send Message"}
+                        {isSubmitting ? "Sending..." : "Send Message"}
                         <Send className="ml-2 h-4 w-4" />
                       </Button>
                     </form>
@@ -176,30 +185,7 @@ export default function Contact() {
               initial={{ opacity: 0, x: 15 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: 0.2 }}
-              className="space-y-6"
             >
-              {/* Calendly Placeholder */}
-              <Card>
-                <CardContent className="p-5">
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Calendar className="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">Book a Call</h3>
-                      <p className="text-sm text-muted-foreground mb-4">
-                        Schedule a free 30-minute consultation with our automation experts
-                      </p>
-                      <Button variant="outline" className="w-full" data-testid="button-calendly">
-                        <Calendar className="mr-2 h-4 w-4" />
-                        Schedule Meeting
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Contact Info Cards */}
               <Card>
                 <CardContent className="p-5 space-y-4">
                   <div className="flex items-start gap-3">
@@ -241,39 +227,6 @@ export default function Contact() {
                         Mon-Fri: 9AM - 6PM EST
                       </p>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Social Links */}
-              <Card>
-                <CardContent className="p-5">
-                  <h3 className="text-sm font-semibold mb-3">Follow Us</h3>
-                  <div className="flex gap-3">
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="hover-elevate"
-                      data-testid="link-linkedin"
-                    >
-                      <SiLinkedin className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="hover-elevate"
-                      data-testid="link-twitter"
-                    >
-                      <SiX className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="hover-elevate"
-                      data-testid="link-facebook"
-                    >
-                      <SiFacebook className="h-4 w-4" />
-                    </Button>
                   </div>
                 </CardContent>
               </Card>
