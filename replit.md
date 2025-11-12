@@ -18,9 +18,9 @@ A modern, responsive business website for Brooklyn AI Wizard, an automation agen
   - Contact info: autowizard01@gmail.com, +1 (347) 749-9169, 2215 Ave U Brooklyn NY 11229
   - Hours: Mon-Fri: 9AM - 6PM EST
 - **Pricing Model Change**: Switched from monthly subscriptions to one-time packages
-  - **Essential**: $2,000 - Basic website with AI chat agent and booking calendar
-  - **Professional**: $3,500 - Advanced AI integration with admin panel (Most Popular)
-  - **Enterprise**: $4,500 - Complete automation suite with CRM and marketing
+  - **Essential**: $2,000 - Basic website with AI chat agent and booking calendar (no support)
+  - **Professional**: $3,500 - Advanced AI integration with admin panel + 15 days support (Most Popular)
+  - **Enterprise**: $4,500 - Complete automation suite with CRM and marketing + 30 days support
   - Optional monthly maintenance plans available for ongoing support
 - **Major Design Overhaul** (November 4, 2025): Replaced old cyan/blue theme with modern black + orange color scheme
   - Dark mode: Deep black (#0A0A0A) backgrounds with vibrant orange (#FF6B35) accents

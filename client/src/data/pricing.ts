@@ -11,8 +11,7 @@ export const pricingPlans = [
       "Single booking calendar system",
       "Mobile-optimized interface",
       "Basic SEO setup",
-      "SSL certificate & security",
-      "1-month post-launch support"
+      "SSL certificate & security"
     ]
   },
   {
@@ -28,7 +27,7 @@ export const pricingPlans = [
       "Customer data management",
       "Analytics dashboard",
       "Email & SMS automation",
-      "Priority support (3 months)",
+      "15 days support",
       "Advanced SEO optimization"
     ]
   },
@@ -43,10 +42,8 @@ export const pricingPlans = [
       "Marketing automation suite",
       "Advanced SEO & content strategy",
       "Social media integration",
-      "Custom workflow automation",
       "Performance analytics & reporting",
-      "White-label capabilities",
-      "6-month priority support"
+      "30 days support"
     ]
   }
 ];
