@@ -5,12 +5,24 @@ A modern, responsive business website for Brooklyn AI Wizard, an automation agen
 
 ## Current State
 - **Status**: ✅ Fully functional MVP with modern compact design
-- **Last Updated**: November 4, 2025
+- **Last Updated**: November 12, 2025
 - **Design**: Modern black + orange color scheme, compact UI, high content density
 - **Tech Stack**: React, TypeScript, Tailwind CSS, Shadcn UI, Framer Motion, Wouter, Express.js
 
-## Recent Changes (November 4, 2025)
-- **Major Design Overhaul**: Replaced old cyan/blue theme with modern black + orange color scheme
+## Recent Changes (November 12, 2025)
+- **EmailJS Integration**: Contact form now sends emails directly to autowizard01@gmail.com
+  - Service ID: service_yj2wb6s
+  - Template ID: template_nhq4kp9
+  - Configured environment variables in Replit Secrets
+- **Contact Page Updates**: Removed "Book a Call" and "Follow Us" sections
+  - Contact info: autowizard01@gmail.com, +1 (347) 749-9169, 2215 Ave U Brooklyn NY 11229
+  - Hours: Mon-Fri: 9AM - 6PM EST
+- **Pricing Model Change**: Switched from monthly subscriptions to one-time packages
+  - **Essential**: $2,000 - Basic website with AI chat agent and booking calendar
+  - **Professional**: $3,500 - Advanced AI integration with admin panel (Most Popular)
+  - **Enterprise**: $4,500 - Complete automation suite with CRM and marketing
+  - Optional monthly maintenance plans available for ongoing support
+- **Major Design Overhaul** (November 4, 2025): Replaced old cyan/blue theme with modern black + orange color scheme
   - Dark mode: Deep black (#0A0A0A) backgrounds with vibrant orange (#FF6B35) accents
   - Light mode: Clean white backgrounds with orange highlights
 - **Compact Modern UI**: Reduced font sizes, smaller buttons, tighter spacing for increased content density
@@ -31,9 +43,9 @@ A modern, responsive business website for Brooklyn AI Wizard, an automation agen
   - `home.tsx` - Hero section with animated background, services preview, benefits, stats
   - `services.tsx` - Detailed automation services with feature cards
   - `portfolio.tsx` - Project showcase with modal details, case studies
-  - `pricing.tsx` - Three-tier pricing with monthly/yearly toggle
+  - `pricing.tsx` - Three-tier one-time pricing packages with maintenance option
   - `about.tsx` - Company story, values, timeline, technology stack
-  - `contact.tsx` - Contact form with Calendly placeholder, business info
+  - `contact.tsx` - Contact form with EmailJS integration, business info
   - `terms.tsx` - Terms of Service
   - `privacy.tsx` - Privacy Policy
   - `not-found.tsx` - 404 error page
@@ -89,8 +101,8 @@ A modern, responsive business website for Brooklyn AI Wizard, an automation agen
 3. ✅ Animated hero sections with gradient backgrounds
 4. ✅ Service cards with icons and descriptions
 5. ✅ Portfolio with project cards and modal details
-6. ✅ Pricing tiers with monthly/yearly toggle
-7. ✅ Contact form with validation and API integration
+6. ✅ One-time pricing packages with optional maintenance plans
+7. ✅ Contact form with EmailJS integration
 8. ✅ Newsletter signup form (UI only)
 9. ✅ Social media links
 10. ✅ SEO-friendly meta tags

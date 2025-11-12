@@ -1,130 +1,83 @@
 export const pricingPlans = [
   {
-    name: "Starter",
-    description: "Perfect for small businesses getting started with automation",
-    price: {
-      monthly: 499,
-      yearly: 4990
-    },
+    name: "Essential",
+    description: "Perfect starting point for businesses entering the digital space",
+    price: 2000,
     popular: false,
     features: [
-      "AI Receptionist (500 calls/month)",
-      "Email automation (5,000 emails/month)",
-      "CRM integration (1 platform)",
-      "Basic analytics dashboard",
-      "Email support",
-      "Setup and training included"
+      "Modern, responsive website design",
+      "Contact forms with email integration",
+      "AI chat agent for customer inquiries",
+      "Single booking calendar system",
+      "Mobile-optimized interface",
+      "Basic SEO setup",
+      "SSL certificate & security",
+      "1-month post-launch support"
     ]
   },
   {
-    name: "Premium",
-    description: "For growing businesses ready to scale operations",
-    price: {
-      monthly: 999,
-      yearly: 9990
-    },
+    name: "Professional",
+    description: "Advanced automation for growing businesses",
+    price: 3500,
     popular: true,
     features: [
-      "AI Receptionist (2,000 calls/month)",
-      "Email & SMS automation (20,000/month)",
-      "CRM integration (3 platforms)",
-      "Advanced analytics + reporting",
-      "Priority support (24/7)",
-      "Custom workflow automation",
-      "Dedicated account manager",
-      "Quarterly strategy reviews"
+      "Everything in Essential, plus:",
+      "Advanced AI integration (chat + voice)",
+      "Custom admin panel",
+      "Multiple booking calendars",
+      "Customer data management",
+      "Analytics dashboard",
+      "Email & SMS automation",
+      "Priority support (3 months)",
+      "Advanced SEO optimization"
     ]
   },
   {
-    name: "Elite",
-    description: "Enterprise-grade automation for high-volume operations",
-    price: {
-      monthly: 1999,
-      yearly: 19990
-    },
+    name: "Enterprise",
+    description: "Complete business automation suite with ongoing growth support",
+    price: 4500,
     popular: false,
     features: [
-      "Unlimited AI Receptionist calls",
-      "Unlimited email & SMS",
-      "Unlimited CRM integrations",
-      "White-label solution",
-      "Custom AI model training",
-      "API access",
-      "Dedicated development team",
-      "SLA guarantee (99.9% uptime)",
-      "Custom feature development"
+      "Everything in Professional, plus:",
+      "CRM system integration",
+      "Marketing automation suite",
+      "Advanced SEO & content strategy",
+      "Social media integration",
+      "Custom workflow automation",
+      "Performance analytics & reporting",
+      "White-label capabilities",
+      "6-month priority support"
     ]
   }
 ];
 
-export const featureComparison = [
-  {
-    feature: "AI Call Handling",
-    starter: "500/mo",
-    premium: "2,000/mo",
-    elite: "Unlimited"
-  },
-  {
-    feature: "Email Automation",
-    starter: "5,000/mo",
-    premium: "20,000/mo",
-    elite: "Unlimited"
-  },
-  {
-    feature: "SMS Messages",
-    starter: false,
-    premium: "20,000/mo",
-    elite: "Unlimited"
-  },
-  {
-    feature: "CRM Integrations",
-    starter: "1",
-    premium: "3",
-    elite: "Unlimited"
-  },
-  {
-    feature: "Analytics Dashboard",
-    starter: true,
-    premium: true,
-    elite: true
-  },
-  {
-    feature: "Custom Workflows",
-    starter: false,
-    premium: true,
-    elite: true
-  },
-  {
-    feature: "White Label",
-    starter: false,
-    premium: false,
-    elite: true
-  },
-  {
-    feature: "API Access",
-    starter: false,
-    premium: false,
-    elite: true
-  },
-  {
-    feature: "Support",
-    starter: "Email",
-    premium: "24/7 Priority",
-    elite: "Dedicated Team"
-  }
-];
+export const maintenanceInfo = {
+  title: "Monthly Maintenance Plans Available",
+  description: "Keep your automation running smoothly with optional ongoing support",
+  features: [
+    "Unlimited technical support",
+    "Third-party integration maintenance",
+    "Regular software updates",
+    "Security patches & monitoring",
+    "Feature enhancements",
+    "Performance optimization",
+    "Priority bug fixes",
+    "Monthly strategy consultations"
+  ],
+  note: "Custom maintenance pricing based on your package and needs. Contact us for details."
+};
 
 export const pricingBenefits = [
   {
-    title: "No Setup Fees",
-    description: "Get started immediately with zero upfront costs"
+    title: "One-Time Investment",
+    description: "Pay once and own your automation system - no recurring fees"
   },
   {
-    title: "Cancel Anytime",
-    description: "Flexible monthly plans with no long-term commitment"
+    title: "Scalable Solutions",
+    description: "Start with what you need, upgrade anytime as your business grows"
   },
   {
-    title: "Scale As You Grow",
-    description: "Upgrade or downgrade plans whenever your needs change"
+    title: "Optional Maintenance",
+    description: "Add monthly support only if you need it - you're in control"
   }
 ];
