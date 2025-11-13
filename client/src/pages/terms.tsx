@@ -33,7 +33,7 @@ export default function Terms() {
               <section>
                 <h2 className="text-2xl font-heading font-bold text-foreground mb-4">1. Agreement to Terms</h2>
                 <p>
-                  By accessing or using the Brooklyn AI Wizard services, you agree to be bound by these Terms of Service
+                  By accessing or using the AI Wizard services, you agree to be bound by these Terms of Service
                   and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited
                   from using or accessing our services.
                 </p>
@@ -42,7 +42,7 @@ export default function Terms() {
               <section>
                 <h2 className="text-2xl font-heading font-bold text-foreground mb-4">2. Services Description</h2>
                 <p>
-                  Brooklyn AI Wizard provides automation solutions including but not limited to:
+                  AI Wizard provides automation solutions including but not limited to:
                 </p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>AI-powered receptionist services (voice and chat)</li>
@@ -109,7 +109,7 @@ export default function Terms() {
                 <h2 className="text-2xl font-heading font-bold text-foreground mb-4">7. Intellectual Property</h2>
                 <p>
                   The Service and its original content, features, and functionality are and will remain the exclusive
-                  property of Brooklyn AI Wizard and its licensors. Our trademarks and trade dress may not be used
+                  property of AI Wizard and its licensors. Our trademarks and trade dress may not be used
                   in connection with any product or service without our prior written consent.
                 </p>
               </section>
@@ -117,7 +117,7 @@ export default function Terms() {
               <section>
                 <h2 className="text-2xl font-heading font-bold text-foreground mb-4">8. Limitation of Liability</h2>
                 <p>
-                  In no event shall Brooklyn AI Wizard, nor its directors, employees, partners, agents, suppliers,
+                  In no event shall AI Wizard, nor its directors, employees, partners, agents, suppliers,
                   or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages,
                   including without limitation, loss of profits, data, use, goodwill, or other intangible losses,
                   resulting from your access to or use of or inability to access or use the Service.
@@ -139,9 +139,9 @@ export default function Terms() {
                   If you have any questions about these Terms, please contact us at:
                 </p>
                 <p className="mt-4">
-                  Brooklyn AI Wizard<br />
-                  Email: legal@brooklynaiwizard.com<br />
-                  Phone: +1 (555) 123-4567
+                  AI Wizard<br />
+                  Email: autowizard01@gmail.com<br />
+                  Phone: +1 (347) 749-9169
                 </p>
               </section>
             </div>

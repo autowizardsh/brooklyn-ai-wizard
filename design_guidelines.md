@@ -1,4 +1,4 @@
-# Brooklyn AI Wizard - Modern Design System
+# AI Wizard - Modern Design System
 
 ## Color Palette
 

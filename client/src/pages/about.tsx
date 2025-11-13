@@ -232,7 +232,7 @@ export default function About() {
                   Let's Build Something Amazing Together
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground mb-6 max-w-2xl mx-auto">
-                  Join the hundreds of businesses that trust Brooklyn AI Wizard with their automation
+                  Join the hundreds of businesses that trust AI Wizard with their automation
                 </p>
                 <Button asChild size="lg" data-testid="button-about-cta">
                   <Link href="/contact">

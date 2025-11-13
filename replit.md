@@ -1,7 +1,7 @@
-# Brooklyn AI Wizard - Business Automation Website
+# AI Wizard - Business Automation Website
 
 ## Overview
-A modern, responsive business website for Brooklyn AI Wizard, an automation agency offering AI-driven business automation solutions. The site features a sleek **black + orange color scheme** with dark/light theme support, fast smooth animations, and comprehensive content across multiple pages. All data is organized in easy-to-edit constant files for simple content management.
+A modern, responsive business website for AI Wizard, an automation agency offering AI-driven business automation solutions. The site features a sleek **black + orange color scheme** with dark/light theme support, fast smooth animations, and comprehensive content across multiple pages. All data is organized in easy-to-edit constant files for simple content management.
 
 ## Current State
 - **Status**: ✅ Fully functional MVP with modern compact design

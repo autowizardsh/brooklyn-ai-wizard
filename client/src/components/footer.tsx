@@ -15,7 +15,7 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Sparkles className="h-6 w-6 text-primary" />
-              <span className="font-heading text-lg font-bold">Brooklyn AI Wizard</span>
+              <span className="font-heading text-lg font-bold">AI Wizard</span>
             </div>
             <p className="text-sm text-muted-foreground">
               Transforming businesses with intelligent automation solutions.
@@ -128,7 +128,7 @@ export function Footer() {
         <div className="mt-12 pt-8 border-t">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground">
-              © {currentYear} Brooklyn AI Wizard. All rights reserved.
+              © {currentYear} AI Wizard. All rights reserved.
             </p>
             <div className="flex gap-6">
               <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-terms">

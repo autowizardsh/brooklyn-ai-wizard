@@ -16,7 +16,7 @@ export const projects = [
       { icon: DollarSign, value: "$8K", label: "Monthly Savings" }
     ],
     stack: ["OpenAI GPT-4", "Twilio", "Dentrix API", "React", "Node.js"],
-    testimonial: "Brooklyn AI Wizard transformed our practice. We're saving 20 hours per week on phone calls alone.",
+    testimonial: "AI Wizard transformed our practice. We're saving 20 hours per week on phone calls alone.",
     client: "Dr. Sarah Chen, Elite Dental"
   },
   {

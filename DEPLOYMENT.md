@@ -1,4 +1,4 @@
-# Deploying Brooklyn AI Wizard to Vercel
+# Deploying AI Wizard to Vercel
 
 This guide will help you deploy your website to Vercel as a static site.
 

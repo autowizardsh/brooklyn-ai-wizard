@@ -24,7 +24,7 @@ export function Navigation() {
         <Link href="/" className="flex items-center gap-2 font-heading text-xl font-bold hover-elevate rounded-md px-2 py-1 transition-colors" data-testid="link-home">
           <Sparkles className="h-6 w-6 text-primary" />
           <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-            Brooklyn AI Wizard
+            AI Wizard
           </span>
         </Link>
 

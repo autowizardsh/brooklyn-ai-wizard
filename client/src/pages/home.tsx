@@ -44,7 +44,7 @@ const stats = [
 
 const testimonials = [
   {
-    quote: "Brooklyn AI Wizard transformed our practice. We're saving 20 hours per week.",
+    quote: "AI Wizard transformed our practice. We're saving 20 hours per week.",
     author: "Dr. Sarah Chen",
     role: "Elite Dental",
     rating: 5

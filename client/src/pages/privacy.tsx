@@ -33,7 +33,7 @@ export default function Privacy() {
               <section>
                 <h2 className="text-2xl font-heading font-bold text-foreground mb-4">1. Introduction</h2>
                 <p>
-                  Brooklyn AI Wizard ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy
+                  AI Wizard ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy
                   explains how we collect, use, disclose, and safeguard your information when you use our services.
                 </p>
                 <p className="mt-4">
@@ -177,7 +177,7 @@ export default function Privacy() {
                   If you have any questions about this Privacy Policy, please contact us:
                 </p>
                 <p className="mt-4">
-                  Brooklyn AI Wizard<br />
+                  AI Wizard<br />
                   Email: autowizard01@gmail.com<br />
                   Phone: +1 (347) 749-9169<br />
                   Address: 2215 Ave U, Brooklyn, New York 11229
